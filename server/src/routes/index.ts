@@ -94,6 +94,6 @@ Router.post("/checkout", CheckoutRes.makeCheckout);
 Router.post("/payments/flitt/response", flittResponse);
 Router.post("/payments/flitt/callback", flittCallback);
 // Orders
-Router.get("/orders/get", authMiddleware, getOrders);
+Router.get("/orders/get/:customer_uid", authMiddleware, getOrders);
 
 export default Router;

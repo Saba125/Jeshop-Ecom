@@ -159,7 +159,7 @@ const ProfilePage = () => {
 
                         {/* Orders */}
                         {activeTab === 'orders' && (
-                            <OrdersTab />
+                            <OrdersTab user={user} />
                         )}
 
                         {/* Wishlist */}

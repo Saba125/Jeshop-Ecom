@@ -2,11 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import Api from "@/api/axios";
 import { queryKeys } from "@/constants/query_keys";
 
-export const useGetOrders = () => {
+export const useGetOrders = (customerUid:number) => {
   return useQuery({
     queryKey: queryKeys.orders.all,
     queryFn: async () => {
-      const { data } = await Api.get(`/orders/get`);
+      const { data } = await Api.get(`/orders/get/${customerUid}`);
       return data
     },
   });

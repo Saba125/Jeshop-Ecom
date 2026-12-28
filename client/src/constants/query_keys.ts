@@ -50,4 +50,5 @@ export const queryKeys = {
     orders: {
         all: ['orders'] as const,
         details: (uid: number | string) => ['orders', uid] as const,
-    }
+    },
+};

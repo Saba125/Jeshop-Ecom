@@ -2,6 +2,7 @@ import { useGetOrders } from '@/api/orders/get_';
 import Empty from '@/components/common/empty';
 import { cn } from '@/lib/utils';
 import { Box, CheckCircle, ChevronRight, Clock, ShoppingBag, Truck } from 'lucide-react';
+import type { User } from '@/types';
 
 const mockOrders = [
     {
@@ -32,8 +33,9 @@ const statusConfig: Record<string, { label: string; icon: React.ElementType; col
     processing: { label: 'მუშავდება', icon: Clock, color: 'text-amber-500' },
 };
 
-const OrdersTab = () => {
-    const {data} = useGetOrders()
+const OrdersTab = ({user} : {user:User}) => {
+    const {data} = useGetOrders(user.uid!)
+
     console.log(data)
     return (
         <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm divide-y divide-slate-50 dark:divide-slate-800">
