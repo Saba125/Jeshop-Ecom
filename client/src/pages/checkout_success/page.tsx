@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
-import { Link } from 'react-router-dom'
-
+import { Link, useSearchParams } from 'react-router-dom'
+import { Navigate } from 'react-router-dom'
 interface CheckoutPageSuccessProps {
   orderNumber?: string
 }
@@ -12,7 +12,9 @@ const CheckoutPageSuccess: React.FC<CheckoutPageSuccessProps> = ({
   orderNumber = '#000123',
 }) => {
   const [copied, setCopied] = useState(false)
-
+  const [searchParams] = useSearchParams()
+    const token = searchParams.get('token')   
+if (!token) return <Navigate to="/" replace />
   const copyOrderNumber = async () => {
     try {
       await navigator.clipboard.writeText(orderNumber)
@@ -70,13 +72,13 @@ const CheckoutPageSuccess: React.FC<CheckoutPageSuccessProps> = ({
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <Link
             to="/orders"
-            className="w-full rounded-md bg-[#006FEAFF] py-6 text-lg font-semibold text-white transition-colors hover:bg-[#0056cc]"
+            className="block rounded-md bg-primary py-3.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             ჩემი შეკვეთები
           </Link>
           <Link
             to="/"
-            className="w-full rounded-md border border-[#006FEAFF] py-6 text-lg font-semibold text-[#006FEAFF] transition-colors hover:bg-blue-50"
+            className="block rounded-md border border-primary py-3.5 text-base font-semibold text-primary transition-colors hover:bg-primary/5"
           >
             შოპინგის გაგრძელება
           </Link>

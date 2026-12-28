@@ -15,6 +15,7 @@ import BrandsPage from '@/pages/brands/page';
 import ProductsByBrandPage from '@/pages/products_by_brand/page';
 import CheckoutPage from '@/pages/checkout/page';
 import CheckoutPageSuccess from '@/pages/checkout_success/page';
+import CheckoutFailPage from '@/pages/checkout_failed/page';
 const AuthLayout = lazy(() => import('../pages/(auth)/layout'));
 const SignIn = lazy(() => import('../pages/(auth)/sign-in'));
 const SignUp = lazy(() => import('../pages/(auth)/sign-up'));
@@ -95,6 +96,10 @@ const UserRoutes = () => {
                 {
                     path: 'checkout/success',
                     element: <CheckoutPageSuccess />,
+                },
+                 {
+                    path: 'checkout/fail',
+                    element: <CheckoutFailPage />,
                 },
             ],
         },

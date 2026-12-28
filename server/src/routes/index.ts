@@ -13,6 +13,7 @@ import AddressRes from "../controllers/address/export";
 import CheckoutRes from "../controllers/checkout/export";
 import flittResponse from "../controllers/flitt/response";
 import flittCallback from "../controllers/flitt/callback";
+import getOrders from "../controllers/orders/get_";
 const Router = express.Router();
 // Auth & Users
 Router.post("/register", UsersRes.registerUser);
@@ -92,6 +93,7 @@ Router.post("/address", authMiddleware, AddressRes.addAddress);
 Router.post("/checkout", CheckoutRes.makeCheckout);
 Router.post("/payments/flitt/response", flittResponse);
 Router.post("/payments/flitt/callback", flittCallback);
-
+// Orders
+Router.get("/orders/get", authMiddleware, getOrders);
 
 export default Router;

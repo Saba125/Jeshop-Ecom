@@ -4,6 +4,7 @@ interface FlittCheckoutParams {
   order_id: string;
   amount: number;
   order_desc: string;
+  token:string
 }
 
 export async function createFlittCheckout(
@@ -23,7 +24,7 @@ export async function createFlittCheckout(
     amount: params.amount,
     currency: "GEL",
     server_callback_url: `${process.env.API_URL}/api/payments/flitt/callback`,
-    response_url: `${process.env.API_URL}/api/payments/flitt/response`,
+    response_url: `${process.env.API_URL}/api/payments/flitt/response?token=${params.token}`,
   };
 
   const keys = Object.keys(requestData)

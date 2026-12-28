@@ -3,6 +3,7 @@ import { IDbTools } from "../../../db/db_tools";
 import { checkoutSchema, validateSchema } from "../../../lib/validation";
 import helpers from "../../../lib/helpers";
 import { createFlittCheckout } from "../../../lib/flitt";
+import { IUser } from "../../../interfaces/user";
 
 const makeCheckout = async (req: Request, res: Response) => {
   let total = 0;
@@ -52,15 +53,17 @@ const makeCheckout = async (req: Request, res: Response) => {
         total,
       });
       if (orderItem.error) {
-        return helpers.sendError(res, orderItem.error.message)
+        return helpers.sendError(res, orderItem.error.message);
       }
     }
   }
+  const token = helpers.createToken({ order_id: createOrder.uid }, "1d");
 
   const flitt = await createFlittCheckout({
     order_id: String(createOrder.uid),
     amount: subtotalInTetri,
     order_desc: `Keyboard store order #${createOrder.uid}`,
+    token
   });
 
   return res.status(200).json({

@@ -252,10 +252,11 @@ const PaymentOption = ({
 const CheckoutPage = () => {
     const navigate = useNavigate();
     const { mutateAsync: checkout, isPending: isSubmitting } = useCheckout();
-    // Cart items from Redux. If your slice isn't called `cart` / `products`, change this line.
     const items: CartItem[] = useSelector(
         (state: RootState) => (state as any).cart?.products ?? []
     );
+    const user = useSelector((state:RootState) => state.user)
+    console.log(user)
 
     const [form, setForm] = useState({
         firstName: '',
@@ -328,7 +329,10 @@ const CheckoutPage = () => {
         }
 
         const payload = {
-            customer: form,
+            customer: {
+                ...form,
+                uid: user?.uid
+            },
             delivery,
             payment,
             items: items.map((i) => ({
