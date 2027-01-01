@@ -58,7 +58,7 @@ const clientSidebarItems: SidebarItems = [
         icon: Percent,
     },
     {
-        title: 'სურვილების სია',
+        title: 'რჩეულები',
         url: '/wishlist',
         icon: Heart,
     },

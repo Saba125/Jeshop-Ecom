@@ -71,7 +71,7 @@ if (!token) return <Navigate to="/" replace />
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <Link
-            to="/orders"
+            to="/profile?activeTab=orders"
             className="block rounded-md bg-primary py-3.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             ჩემი შეკვეთები

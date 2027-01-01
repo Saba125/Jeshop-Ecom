@@ -225,3 +225,38 @@ export interface CheckoutResponse {
   success: boolean;
   checkoutUrl: string;
 }
+export type TOrderItem = {
+    uid: number;
+    name: string;
+    description: string | null;
+    image: string | null;
+    stock: number;
+    brand_uid: number | null;
+    category_uid: number | null;
+    weight: string | number | null; // your products.weight came back as a string ("25"); inside JSON it may be a number
+    unit_uid: number | null;
+    current_price: number; // product's price today (JSON_OBJECT turns DECIMAL into a number)
+    quantity: number;
+    price: number; // price the customer actually paid per unit
+};
+
+export type TOrder = {
+    order_uid: number;
+    order_customer_uid: number;
+    order_customer_name: string;
+    order_customer_phone: string;
+    order_customer_email: string | null; // email is optional at checkout
+    order_status: string; // narrow this, e.g. 'pending' | 'paid' | 'shipped' | 'delivered' | 'cancelled'
+    order_subtotal: string;
+    order_shipping_cost: string;
+    order_total: string;
+    order_shipping_address: string | null; // null for pickup orders
+    items: TOrderItem[];
+};
+
+export type TGetOrders = TOrder[];
+
+/* ---- usage in the handler ----
+   const orders = await db.select(`...`, { customerUid: customer_uid });
+   return helpers.sendSuccess(res, (orders.list ?? []) as TGetOrders);
+*/

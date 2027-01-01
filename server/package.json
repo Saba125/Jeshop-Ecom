@@ -2,15 +2,15 @@
   "name": "server",
   "version": "1.0.0",
   "main": "index.ts",
-  "scripts": {
-    "start": "npm run build && node dist/index.js",
-    "build": "tsc",
-    "dev": "ts-node src/index.ts",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint:check": "eslint src/**/*.ts",
-    "lint:fix": "eslint src/**/*.ts --fix"
-  },
+ "scripts": {
+  "start": "node dist/index.js",
+  "build": "tsc",
+  "dev": "nodemon --watch src --ext ts --exec ts-node src/index.ts",
+  "format": "prettier --write .",
+  "format:check": "prettier --check .",
+  "lint:check": "eslint src/**/*.ts",
+  "lint:fix": "eslint src/**/*.ts --fix"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",

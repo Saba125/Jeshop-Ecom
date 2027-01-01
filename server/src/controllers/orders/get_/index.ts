@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { getDbTools } from "../../../db/db_tools";
+import helpers from "../../../lib/helpers";
 
 const getOrders = async(req:Request, res:Response) => {
     const db = await getDbTools();
@@ -49,6 +50,6 @@ const getOrders = async(req:Request, res:Response) => {
 `,{
     customerUid: customer_uid
 });
-    console.log(orders)
+    return helpers.sendSuccess(res, orders.list ?? [])
 }
 export default getOrders;

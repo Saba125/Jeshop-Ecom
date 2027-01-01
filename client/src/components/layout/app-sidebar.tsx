@@ -17,6 +17,8 @@ import Logo from '../common/logo';
 import { type SidebarItems } from '@/lib/sidebar-items';
 import { cn } from '@/lib/utils';
 import { Link, useLocation } from 'react-router-dom';
+import type { RootState } from '@/store/store';
+import { useSelector } from 'react-redux';
 
 interface AppSidebarProps {
     sidebarItems: SidebarItems;
@@ -25,7 +27,12 @@ interface AppSidebarProps {
 export function AppSidebar({ sidebarItems }: AppSidebarProps) {
     const { pathname: currentPath } = useLocation();
     const { state } = useSidebar();
+
     const isCollapsed = state === 'collapsed';
+
+    const wishlist = useSelector((state: RootState) => state.wishlist.products);
+
+    const wishlistCount = wishlist.length;
 
     const mainItems = sidebarItems.slice(0, 1);
     const productCategories = sidebarItems.slice(1, 5);
@@ -37,18 +44,26 @@ export function AppSidebar({ sidebarItems }: AppSidebarProps) {
         <SidebarMenu className={cn(isCollapsed && 'items-center gap-2')}>
             {items.map((item) => {
                 const isActive = currentPath === item.url;
+                const isWishlist = item.url === '/wishlist';
+                const showBadge = isWishlist && wishlistCount > 0;
+
                 return (
                     <SidebarMenuItem key={item.title}>
                         <SidebarMenuButton
                             asChild
                             isActive={isActive}
-                            tooltip={{ children: item.title, className: 'z-[70] text-sm' }}
+                            tooltip={{
+                                children: isWishlist
+                                    ? `${item.title} (${wishlistCount})`
+                                    : item.title,
+                                className: 'z-[70] text-sm',
+                            }}
                             className={cn('group', isCollapsed && '!size-12 !p-0 justify-center')}
                         >
                             <Link
                                 to={item.url}
                                 className={cn(
-                                    'flex items-center rounded-lg transition-all duration-200',
+                                    'relative flex items-center rounded-lg transition-all duration-200',
                                     !isCollapsed && 'gap-3 px-3 py-2.5 hover:translate-x-1'
                                 )}
                             >
@@ -61,16 +76,30 @@ export function AppSidebar({ sidebarItems }: AppSidebarProps) {
                                         isActive && 'text-primary'
                                     )}
                                 />
+
                                 {!isCollapsed && (
                                     <span
                                         className={cn(
-                                            'text-base font-medium text-foreground',
+                                            'flex-1 min-w-0 truncate text-base font-medium text-foreground',
                                             isActive && 'text-primary font-semibold'
                                         )}
                                     >
                                         {item.title}
                                     </span>
                                 )}
+
+                               {showBadge && (
+    <span
+        className={cn(
+            'flex shrink-0 items-center justify-center rounded-full bg-rose-500 text-white font-semibold tabular-nums',
+            isCollapsed
+                ? 'absolute top-0 right-0 min-w-4 h-4 px-1 text-[10px]'
+                : 'ml-auto min-w-5 h-5 px-1 text-[11px]'
+        )}
+    >
+        {wishlistCount > 99 ? '99+' : wishlistCount}
+    </span>
+)}
                             </Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -117,6 +146,7 @@ export function AppSidebar({ sidebarItems }: AppSidebarProps) {
 
                 <SidebarGroup>
                     {renderLabel('პროდუქტები')}
+
                     <SidebarGroupContent>
                         {renderMenuItems(
                             productCategories,
@@ -127,12 +157,14 @@ export function AppSidebar({ sidebarItems }: AppSidebarProps) {
 
                 <SidebarGroup>
                     {renderLabel('შეთავაზებები')}
+
                     <SidebarGroupContent>
                         {renderMenuItems(
                             brandAndDeals,
                             'text-purple-600 group-hover:text-purple-700'
                         )}
                     </SidebarGroupContent>
+
                     <SidebarGroupContent className={cn(isCollapsed && 'mt-2')}>
                         {renderMenuItems(userItems, 'text-rose-600 group-hover:text-rose-700')}
                     </SidebarGroupContent>
