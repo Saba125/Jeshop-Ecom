@@ -38,7 +38,7 @@ const BrandsSection = () => {
                     </div>
                     {/* Gradient underline */}
                     <div className="h-0.5 w-[50%] bg-gradient-to-r from-[#0083EF] to-transparent"></div>
-                    <p className="text-muted-foreground mt-4">სანდო და ხარისხიანი ბრენდები</p>
+                    <p className="text-muted-foreground mt-4   font-sans">სანდო და ხარისხიანი ბრენდები</p>
                 </div>
                
             </div>

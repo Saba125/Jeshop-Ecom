@@ -1,82 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-@layer base {
-    :root {
-        --sidebar: oklch(0.985 0.01 250);
-        --sidebar-foreground: oklch(0.145 0 0);
-        --sidebar-primary: oklch(0.55 0.22 250);
-        --sidebar-primary-foreground: oklch(0.985 0 0);
-        --sidebar-accent: oklch(0.97 0.02 250);
-        --sidebar-accent-foreground: oklch(0.3 0.15 250);
-        --sidebar-border: oklch(0.922 0.01 250);
-        --sidebar-ring: oklch(0.55 0.22 250);
-    }
-
-    .dark {
-        --sidebar: oklch(0.205 0 0);
-        --sidebar-foreground: oklch(0.985 0 0);
-        --sidebar-primary: oklch(0.60 0.24 260);
-        --sidebar-primary-foreground: oklch(0.985 0 0);
-        --sidebar-accent: oklch(0.269 0.05 260);
-        --sidebar-accent-foreground: oklch(0.985 0 0);
-        --sidebar-border: oklch(1 0 0 / 10%);
-        --sidebar-ring: oklch(0.60 0.24 260);
-    }
+/* ============================= */
+/* CUSTOM FONTS                  */
+/* ============================= */
+@font-face {
+    font-family: 'BPG Nino Mtavruli';
+    src: url('/fonts/bpg_nino_mtavruli_bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
 }
+@font-face {
+    font-family: 'SF Georgian Rounded';
+    src: url('/fonts/SF-Georgian.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ============================= */
+/* DARK MODE                     */
+/* ============================= */
 
 @custom-variant dark (&:is(.dark *));
-[data-sonner-toast] {
-  border-radius: 14px !important;
-  border: 0.5px solid rgba(0,0,0,0.08) !important;
-  font-size: 13.5px !important;
-}
 
-/* Colored left accent stripe */
-[data-type="success"] { border-left: 3px solid #3B6D11 !important; }
-[data-type="error"]   { border-left: 3px solid #A32D2D !important; }
-[data-type="warning"] { border-left: 3px solid #854F0B !important; }
-[data-type="info"]    { border-left: 3px solid #185FA5 !important; }
+/* ============================= */
+/* TAILWIND THEME                */
+/* ============================= */
 
-/* Icon badge backgrounds */
-[data-type="success"] [data-icon] { background: #eaf3de; border-radius: 8px; padding: 6px; color: #3B6D11; }
-[data-type="error"]   [data-icon] { background: #fcebeb; border-radius: 8px; padding: 6px; color: #A32D2D; }
-[data-type="warning"] [data-icon] { background: #faeeda; border-radius: 8px; padding: 6px; color: #854F0B; }
-[data-type="info"]    [data-icon] { background: #e6f1fb; border-radius: 8px; padding: 6px; color: #185FA5; }
-
-/* Action buttons */
-[data-type="success"] [data-button] { border-color: #3B6D11; color: #3B6D11; }
-[data-type="error"]   [data-button] { border-color: #A32D2D; color: #A32D2D; }
-[data-type="warning"] [data-button] { border-color: #854F0B; color: #854F0B; }
-[data-type="info"]    [data-button] { border-color: #185FA5; color: #185FA5; }
 @theme inline {
+    /* Fonts */
+    --font-sans: 'Inter', 'SF Georgian Rounded', sans-serif;
+    --font-georgian: 'SF Georgian Rounded', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+--font-heading: 'BPG Nino Mtavruli', sans-serif;
+    /* Border Radius */
     --radius-sm: calc(var(--radius) - 4px);
     --radius-md: calc(var(--radius) - 2px);
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) + 4px);
+
+    /* Main Colors */
     --color-background: var(--background);
     --color-foreground: var(--foreground);
+
+    /* Card */
     --color-card: var(--card);
     --color-card-foreground: var(--card-foreground);
+
+    /* Popover */
     --color-popover: var(--popover);
     --color-popover-foreground: var(--popover-foreground);
+
+    /* Primary */
     --color-primary: var(--primary);
     --color-primary-foreground: var(--primary-foreground);
+
+    /* Secondary */
     --color-secondary: var(--secondary);
     --color-secondary-foreground: var(--secondary-foreground);
+
+    /* Muted */
     --color-muted: var(--muted);
     --color-muted-foreground: var(--muted-foreground);
+
+    /* Accent */
     --color-accent: var(--accent);
     --color-accent-foreground: var(--accent-foreground);
+
+    /* Other */
     --color-destructive: var(--destructive);
     --color-border: var(--border);
     --color-input: var(--input);
     --color-ring: var(--ring);
+
+    /* Charts */
     --color-chart-1: var(--chart-1);
     --color-chart-2: var(--chart-2);
     --color-chart-3: var(--chart-3);
     --color-chart-4: var(--chart-4);
     --color-chart-5: var(--chart-5);
+
+    /* Sidebar */
     --color-sidebar: var(--sidebar);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar-primary: var(--sidebar-primary);
@@ -85,10 +92,11 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Animations */
     --animate-bounce-idle: bounceIdle 2.2s ease-in-out infinite;
 
     @keyframes bounceIdle {
-
         0%,
         100% {
             transform: translateY(0);
@@ -104,31 +112,48 @@
     }
 }
 
+/* ============================= */
+/* LIGHT THEME                   */
+/* ============================= */
+
 :root {
     --radius: 0.625rem;
+
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
+
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
+
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
+
     --primary: oklch(0.55 0.22 250);
     --primary-foreground: oklch(1 0 0);
+
     --secondary: oklch(0.92 0.05 270);
     --secondary-foreground: oklch(0.3 0.15 270);
+
     --muted: oklch(0.97 0.01 250);
     --muted-foreground: oklch(0.556 0 0);
+
     --accent: oklch(0.95 0.06 330);
     --accent-foreground: oklch(0.4 0.18 330);
+
     --destructive: oklch(0.577 0.245 27.325);
+
     --border: oklch(0.922 0.01 250);
     --input: oklch(0.922 0.01 250);
     --ring: oklch(0.55 0.22 250);
+
+    /* Charts */
     --chart-1: oklch(0.646 0.222 250);
     --chart-2: oklch(0.6 0.18 330);
     --chart-3: oklch(0.55 0.15 145);
     --chart-4: oklch(0.70 0.20 40);
     --chart-5: oklch(0.65 0.22 270);
+
+    /* Sidebar */
     --sidebar: oklch(0.985 0.01 250);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.55 0.22 250);
@@ -139,30 +164,46 @@
     --sidebar-ring: oklch(0.55 0.22 250);
 }
 
+/* ============================= */
+/* DARK THEME                    */
+/* ============================= */
+
 .dark {
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
+
     --card: oklch(0.205 0 0);
     --card-foreground: oklch(0.985 0 0);
+
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.985 0 0);
+
     --primary: oklch(0.70 0.24 260);
     --primary-foreground: oklch(0.99 0 0);
+
     --secondary: oklch(0.269 0.08 270);
     --secondary-foreground: oklch(0.985 0 0);
+
     --muted: oklch(0.269 0.02 260);
     --muted-foreground: oklch(0.708 0 0);
+
     --accent: oklch(0.35 0.12 330);
     --accent-foreground: oklch(0.985 0 0);
+
     --destructive: oklch(0.704 0.191 22.216);
+
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
     --ring: oklch(0.70 0.24 260);
+
+    /* Charts */
     --chart-1: oklch(0.60 0.24 260);
     --chart-2: oklch(0.696 0.20 330);
     --chart-3: oklch(0.65 0.18 145);
     --chart-4: oklch(0.75 0.20 40);
     --chart-5: oklch(0.70 0.22 270);
+
+    /* Sidebar */
     --sidebar: oklch(0.205 0 0);
     --sidebar-foreground: oklch(0.985 0 0);
     --sidebar-primary: oklch(0.60 0.24 260);
@@ -173,25 +214,113 @@
     --sidebar-ring: oklch(0.60 0.24 260);
 }
 
-:root,
-html,
-body {  
-    height: 100%;
-}
+/* ============================= */
+/* GLOBAL STYLES                 */
+/* ============================= */
 
 @layer base {
     * {
         @apply border-border outline-ring/50;
     }
 
+    html,
     body {
-        @apply bg-background text-foreground;
+        height: 100%;
+    }
+
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        font-family: inherit;
     }
 }
 
-body {
-    font-family: 'Noto Sans Georgian', sans-serif;
-    font-optical-sizing: auto;
-    font-style: normal;
-    font-variation-settings: 'wdth' 100;
+/* ============================= */
+/* SONNER TOAST                  */
+/* ============================= */
+
+[data-sonner-toast] {
+    border-radius: 14px !important;
+    border: 0.5px solid rgba(0, 0, 0, 0.08) !important;
+    font-size: 13.5px !important;
+    font-family: 'Inter', 'SF Georgian Rounded', sans-serif !important;
+}
+
+/* Success */
+
+[data-type='success'] {
+    border-left: 3px solid #3B6D11 !important;
+}
+
+[data-type='success'] [data-icon] {
+    background: #eaf3de;
+    border-radius: 8px;
+    padding: 6px;
+    color: #3B6D11;
+}
+
+[data-type='success'] [data-button] {
+    border-color: #3B6D11;
+    color: #3B6D11;
+}
+
+/* Error */
+
+[data-type='error'] {
+    border-left: 3px solid #A32D2D !important;
+}
+
+[data-type='error'] [data-icon] {
+    background: #fcebeb;
+    border-radius: 8px;
+    padding: 6px;
+    color: #A32D2D;
+}
+
+[data-type='error'] [data-button] {
+    border-color: #A32D2D;
+    color: #A32D2D;
+}
+
+/* Warning */
+
+[data-type='warning'] {
+    border-left: 3px solid #854F0B !important;
+}
+
+[data-type='warning'] [data-icon] {
+    background: #faeeda;
+    border-radius: 8px;
+    padding: 6px;
+    color: #854F0B;
+}
+
+[data-type='warning'] [data-button] {
+    border-color: #854F0B;
+    color: #854F0B;
+}
+
+/* Info */
+
+[data-type='info'] {
+    border-left: 3px solid #185FA5 !important;
+}
+
+[data-type='info'] [data-icon] {
+    background: #e6f1fb;
+    border-radius: 8px;
+    padding: 6px;
+    color: #185FA5;
+}
+
+[data-type='info'] [data-button] {
+    border-color: #185FA5;
+    color: #185FA5;
 }

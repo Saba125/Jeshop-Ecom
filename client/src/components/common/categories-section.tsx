@@ -1,12 +1,7 @@
-import React from 'react';
-import { Button } from '../ui/button';
-import { ArrowRight, BoxIcon } from 'lucide-react';
-import { Card } from '../ui/card';
+import { ArrowUpRight } from 'lucide-react';
 import { useGetCategories } from '@/api/category/get';
 import type { Category } from '@/types';
-import Loading from './loading';
 import { API_URL } from '@/constants';
-import Autoplay from 'embla-carousel-autoplay';
 import {
     Carousel,
     CarouselContent,
@@ -14,77 +9,248 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from '@/components/ui/carousel';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import CSkeleton from './custom-skeleton';
 
 const CategoriesSection = () => {
-    const plugin = React.useRef(Autoplay({ delay: 3000, stopOnInteraction: true }));
-    const navigate = useNavigate();
     const { data: categories, isLoading } = useGetCategories();
 
     if (isLoading) {
         return (
-            <div className='mb-10 mt-10'>
-                <CSkeleton amount={3} height="h-32" lgGrid='3' />
-            </div>
-        )
+            <section className="container mx-auto px-4 py-10">
+                <CSkeleton
+                    amount={3}
+                    height="h-52"
+                    lgGrid="3"
+                />
+            </section>
+        );
     }
 
+    if (!categories?.length) return null;
+
     return (
-        <section className="container font-heading mx-auto px-4 py-16">
-            <div className="flex items-center justify-between mb-8">
-                <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-4">
-                        <div className="p-2 bg-cyan-50 rounded-lg">
-                            <BoxIcon className="h-6 w-6 text-[#0083EF]" />
-                        </div>
-                        <h2 className="text-3xl font-bold">კატეგორიები</h2>
+        <section className="container mx-auto px-4 py-10 md:py-14">
+            <Carousel
+                opts={{
+                    align: 'start',
+                    loop: false,
+                    dragFree: false,
+                }}
+                className="w-full"
+            >
+                {/* Section Header */}
+                <div className="mb-6 flex items-center justify-between gap-4 md:mb-8">
+                    <div className="flex items-center gap-3">
+                        {/* Brand accent */}
+                        <div className="h-7 w-1.5 rounded-full bg-[#6725DF]" />
+
+                        <h2 className="font-heading text-2xl font-bold text-foreground md:text-3xl">
+                            კატეგორიები
+                        </h2>
                     </div>
-                    {/* Gradient underline */}
-                    <div className="h-0.5 w-[50%] bg-gradient-to-r from-[#0083EF] to-transparent"></div>
-                    <p className="text-muted-foreground mt-4">აირჩიე შენთვის სასურველი კატეგორია</p>
+
+                    {/* Carousel Navigation */}
+                    <div
+                        className={`flex items-center gap-2 ${
+                            categories.length <= 1
+                                ? 'hidden'
+                                : categories.length === 2
+                                  ? 'md:hidden'
+                                  : categories.length === 3
+                                    ? 'lg:hidden'
+                                    : ''
+                        }`}
+                    >
+                        <CarouselPrevious
+                            className="
+                                static
+                                size-10
+                                translate-y-0
+                                rounded-full
+                                border
+                                border-border
+                                bg-background
+                                text-foreground
+                                shadow-none
+                                transition-colors
+                                duration-300
+                                hover:border-[#6725DF]
+                                hover:bg-[#6725DF]
+                                hover:text-white
+                                disabled:opacity-30
+                            "
+                        />
+
+                        <CarouselNext
+                            className="
+                                static
+                                size-10
+                                translate-y-0
+                                rounded-full
+                                border
+                                border-border
+                                bg-background
+                                text-foreground
+                                shadow-none
+                                transition-colors
+                                duration-300
+                                hover:border-[#6725DF]
+                                hover:bg-[#6725DF]
+                                hover:text-white
+                                disabled:opacity-30
+                            "
+                        />
+                    </div>
                 </div>
-            </div>
-            <div className="relative ">
-                <Carousel
-                    plugins={[plugin.current]}
-                    opts={{
-                        align: 'start',
-                        loop: true,
-                    }}
-                    className="w-full"
-                >
-                    <CarouselContent className="-ml-4">
-                        {categories?.map((category: Category) => (
-                            <CarouselItem
-                                key={category.uid || category.name}
-                                className="pl-4 md:basis-1/2 lg:basis-1/3"
+
+                {/* Categories */}
+                <CarouselContent className="-ml-4 md:-ml-5">
+                    {categories.map((category: Category) => (
+                        <CarouselItem
+                            key={category.uid ?? category.name}
+                            className="
+                                basis-full
+                                pl-4
+                                md:basis-1/2
+                                md:pl-5
+                                lg:basis-1/3
+                            "
+                        >
+                            <Link
+                                to={category.url}
+                                className="
+                                    group
+                                    relative
+                                    block
+                                    aspect-[2/1]
+                                    w-full
+                                    overflow-hidden
+                                    rounded-2xl
+                                    bg-zinc-100
+                                    outline-none
+                                    transition-all
+                                    duration-300
+                                    focus-visible:ring-2
+                                    focus-visible:ring-inset
+                                    focus-visible:ring-[#6725DF]
+                                "
                             >
-                                <Card
-                                    onClick={() => {
-                                        navigate(category.url);
-                                    }}
-                                    className="group cursor-pointer overflow-hidden border-2 hover:border-primary transition-all hover:shadow-xl"
+                                {/* Category Image */}
+                                <img
+                                    src={`${API_URL}${category.image}`}
+                                    alt=""
+                                    loading="lazy"
+                                    draggable={false}
+                                    className="
+                                        absolute
+                                        inset-0
+                                        h-full
+                                        w-full
+                                        object-cover
+                                        object-center
+                                        transition-transform
+                                        duration-500
+                                        ease-out
+                                        motion-safe:group-hover:scale-[1.04]
+                                    "
+                                />
+
+                                {/* Subtle Hover Overlay */}
+                                <div
+                                    className="
+                                        pointer-events-none
+                                        absolute
+                                        inset-0
+                                        bg-white/0
+                                        transition-colors
+                                        duration-300
+                                        group-hover:bg-white/5
+                                    "
+                                />
+
+                                {/* Category Name */}
+                                <div
+                                    className="
+                                        absolute
+                                        bottom-4
+                                        left-4
+                                        z-10
+                                        flex
+                                        max-w-[65%]
+                                        flex-col
+                                        items-start
+                                        gap-2
+                                        md:bottom-5
+                                        md:left-5
+                                    "
                                 >
-                                    <div
-                                        style={{
-                                            backgroundImage: `url(${API_URL}${category.image})`,
-                                        }}
-                                        className="h-48 relative bg-cover bg-center"
+                                    <h3
+                                        className="
+                                            font-heading
+                                            text-lg
+                                            font-bold
+                                            leading-tight
+                                            text-zinc-900
+                                            transition-colors
+                                            duration-300
+                                            group-hover:text-[#5720BF]
+                                            xl:text-xl
+                                        "
                                     >
-                                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-                                        <div className="absolute bottom-4 left-4 text-white">
-                                            <h3 className="text-2xl font-bold">{category.name}</h3>
-                                        </div>
+                                        {category.name}
+                                    </h3>
+
+                                    {/* Explore Action */}
+                                    <div className="flex items-center gap-2">
+                                        <span
+                                            className="
+                                                flex
+                                                size-8
+                                                items-center
+                                                justify-center
+                                                rounded-full
+                                                bg-white/80
+                                                text-zinc-900
+                                                backdrop-blur-sm
+                                                transition-all
+                                                duration-300
+                                                group-hover:bg-[#6725DF]
+                                                group-hover:text-white
+                                            "
+                                        >
+                                            <ArrowUpRight
+                                                className="
+                                                    size-4
+                                                    transition-transform
+                                                    duration-300
+                                                    motion-safe:group-hover:rotate-12
+                                                "
+                                            />
+                                        </span>
+
+                                        <span
+                                            className="
+                                                font-georgian
+                                                text-xs
+                                                font-normal
+                                                text-zinc-700
+                                                opacity-0
+                                                transition-opacity
+                                                duration-300
+                                                group-hover:opacity-100
+                                                group-focus-visible:opacity-100
+                                            "
+                                        >
+                                            ნახვა
+                                        </span>
                                     </div>
-                                </Card>
-                            </CarouselItem>
-                        ))}
-                    </CarouselContent>
-                    <CarouselPrevious className="left-0 size-11" />
-                    <CarouselNext className="right-0 size-11" />
-                </Carousel>
-            </div>
+                                </div>
+                            </Link>
+                        </CarouselItem>
+                    ))}
+                </CarouselContent>
+            </Carousel>
         </section>
     );
 };
