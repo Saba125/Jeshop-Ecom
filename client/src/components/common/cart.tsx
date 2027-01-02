@@ -1,243 +1,198 @@
 import React from 'react';
-import { Card, CardContent } from '../ui/card';
-import type { TGetProducts } from '@/types';
-import { Button } from '../ui/button';
-import { API_URL } from '@/constants';
-import { Badge } from '../ui/badge';
-import { Eye, Flame, Heart, ShoppingCart } from 'lucide-react';
-import { addItemToCart } from '@/store/cartSlice';
 import { useDispatch } from 'react-redux';
 import clsx from 'clsx';
+import { ArrowLeftRight, Heart, Percent, Search, ShoppingCart } from 'lucide-react';
+import type { TGetProducts } from '@/types';
+import { API_URL } from '@/constants';
+import { addItemToCart } from '@/store/cartSlice';
+
 interface CCardProps {
     product: TGetProducts;
     hoveredId?: number | null;
     setHoveredId?: React.Dispatch<React.SetStateAction<number | null>>;
-    favorites: number[];
-    toggleFavorite: (product: TGetProducts) => void;
+    favorites?: number[];
+    toggleFavorite?: (product: TGetProducts) => void;
     onClick?: () => void;
-    isSpecialSale?: boolean
+    onCompare?: (product: TGetProducts) => void;
+    isSpecialSale?: boolean;
 }
-const CCard = ({ product, hoveredId, setHoveredId, favorites, toggleFavorite, onClick, isSpecialSale = false }: CCardProps) => {
-    const getActiveSale = () => {
-        return product.sales_items?.find((sale) => sale.is_active === 1);
-    };
-    const calculateDiscountedPrice = () => {
-        if (!activeSale) return null;
-        const price = parseFloat(product.price);
-        if (activeSale.type === 1) return price - (price * activeSale.amount) / 100;
-        if (activeSale.type === 2) return price - activeSale.amount;
-        return null;
-    };
-    const getDiscountPercentage = () => {
-        const discountedPrice = calculateDiscountedPrice();
-        if (!discountedPrice || !activeSale) return 0;
-        const originalPrice = parseFloat(product.price);
-        return Math.round(((originalPrice - discountedPrice) / originalPrice) * 100);
-    };
 
-    const activeSale = getActiveSale();
-    const discountedPrice = calculateDiscountedPrice();
-    const discountPercent = getDiscountPercentage();
+const roundBtn =
+    'flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 transition-colors hover:text-primary dark:bg-slate-800 dark:text-slate-100';
 
-    const isHovered = hoveredId === product.uid;
+const CCard = ({
+    product,
+    favorites = [],
+    toggleFavorite,
+    onClick,
+    onCompare,
+    isSpecialSale = false,
+}: CCardProps) => {
+    const dispatch = useDispatch();
+
+    if (!product) return null;
+
+    const activeSale = product.sales_items?.find((s) => s.is_active === 1);
+    const originalPrice = parseFloat(product.price);
+
+    let discountedPrice: number | null = null;
+    if (activeSale?.type === 1) discountedPrice = originalPrice - (originalPrice * activeSale.amount) / 100;
+    else if (activeSale?.type === 2) discountedPrice = originalPrice - activeSale.amount;
+
+    const discountPercent = discountedPrice
+        ? Math.round(((originalPrice - discountedPrice) / originalPrice) * 100)
+        : 0;
+
+    const finalPrice = discountedPrice ?? originalPrice;
     const isFavorite = favorites.includes(product.uid);
     const inStock = product.stock > 0;
-    const originalPrice = parseFloat(product.price);
-    console.log(product)
-    const dispatch = useDispatch();
+
+    const addToCart = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        if (!inStock) return;
+        dispatch(
+            addItemToCart({
+                product_uid: product.uid,
+                product_image: product.image || '',
+                has_sale: !!activeSale,
+                new_price: finalPrice,
+                old_price: discountedPrice ? originalPrice : null,
+                product_name: product.name,
+                quantity: 1,
+                stock: product.stock,
+            })
+        );
+    };
+
     return (
-        <Card
-        data-card
-            key={product.uid}
-            onClick={onClick && onClick}
-            style={{
-                flex: '0 0 calc(25% - 12px)',
-                minWidth: '0',
-                scrollSnapAlign: 'start',
-            }}
-            className={clsx("cursor-pointer relative overflow-hidden border-2 hover:border-primary/60 transition-all duration-300 hover:shadow-2xl group rounded-2xl", isSpecialSale && "hover:border-red-500")}
-            onMouseEnter={() => setHoveredId && setHoveredId(product.uid)}
-            onMouseLeave={() => setHoveredId && setHoveredId(null)}
+        <article
+            data-card
+            onClick={onClick}
+            style={{ flex: '0 0 calc(25% - 12px)', minWidth: 0, scrollSnapAlign: 'start' }}
+            className="group flex cursor-pointer flex-col rounded-[26px] border border-slate-200/80 bg-card p-2 transition-shadow duration-300 hover:shadow-md dark:border-slate-800"
         >
-            <div className="relative h-52 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 overflow-hidden">
-                {isSpecialSale ? (
-                     <div className="absolute top-0 left-0 z-10">
-                                    <div className="relative">
-                                        <div className="absolute inset-0 bg-red-500 blur-xl opacity-50" />
-                                        <div className="relative bg-gradient-to-br from-red-500 to-red-600 text-white px-6 py-3 rounded-br-3xl shadow-2xl">
-                                            <div className="text-3xl font-black leading-none">
-                                                -{discountPercent}%
-                                            </div>
-                                            <div className="text-xs font-semibold uppercase tracking-wide">
-                                                ფასდაკლება
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
+            <div className="relative aspect-[5/4] overflow-hidden rounded-[20px] bg-[#F6F7FA] dark:bg-slate-900">
+                {product.image ? (
+                    <img
+                        src={`${API_URL}${product.image}`}
+                        alt={product.name}
+                        loading="lazy"
+                        draggable={false}
+                        className={clsx(
+                            'absolute inset-0 h-full w-full object-contain p-6 transition-transform duration-300 group-hover:scale-105',
+                            !inStock && 'opacity-40 grayscale'
+                        )}
+                    />
                 ) : (
-
-                activeSale && discountPercent > 0 && (
-                    <div className="absolute top-0 left-0 z-10">
-                        <div className="bg-primary text-white px-3.5 py-2 rounded-br-2xl shadow-md flex flex-col items-center leading-none">
-                            <span className="text-base font-black">-{discountPercent}%</span>
-                            <span className="text-[10px] font-semibold uppercase tracking-widest mt-0.5 opacity-80">
-                                sale
-                            </span>
-                        </div>
-                    </div>
-                )
-                )}
-
-                {/* Sale sparkle badge */}
-                {activeSale && (
-                    <div className="absolute bottom-2.5 left-2.5 z-10">
-                        <Badge className={clsx("bg-primary/90 text-white shadow text-[11px] px-2 py-0.5 gap-1", isSpecialSale && "bg-red-500")}>
-                            <Flame className="w-3 text-yellow-500 h-3" />
-                            ფასდაკლება
-                        </Badge>
+                    <div className="flex h-full items-center justify-center">
+                        <ShoppingCart className="h-12 w-12 text-slate-300 dark:text-slate-700" />
                     </div>
                 )}
 
-                {/* Action Buttons */}
-                <div
-                    className={`absolute top-2.5 right-2.5 z-10 flex flex-col gap-2 transition-all duration-300 ${
-                        isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
-                    }`}
-                >
-                    <Button
-                        size="icon"
-                        variant="secondary"
-                        className={`w-9 h-9 rounded-full shadow-md bg-white/90 dark:bg-slate-800/90 border-0 ${
-                            isFavorite
-                                ? 'text-red-500 hover:bg-red-50'
-                                : 'text-slate-500 hover:text-red-500'
-                        }`}
+                {discountPercent > 0 && inStock && (
+                    <span
+                        title={`-${discountPercent}%`}
+                        className={clsx(
+                            'absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-white',
+                            isSpecialSale ? 'bg-red-600' : 'bg-[#C83255]'
+                        )}
+                    >
+                        <Percent className="h-[18px] w-[18px]" strokeWidth={2.6} />
+                        <span className="sr-only">-{discountPercent}%</span>
+                    </span>
+                )}
+
+                {!inStock && (
+                    <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-500 shadow-sm dark:bg-slate-800">
+                        ამოიწურა
+                    </span>
+                )}
+
+                <div className="absolute right-3 top-3 flex flex-col gap-2">
+                    <button
+                        type="button"
+                        aria-label={isFavorite ? 'ფავორიტებიდან ამოღება' : 'ფავორიტებში დამატება'}
                         onClick={(e) => {
                             e.stopPropagation();
-                            toggleFavorite(product);
+                            toggleFavorite?.(product);
                         }}
+                        className={clsx(roundBtn, isFavorite && 'text-rose-500 hover:text-rose-500')}
                     >
-                        <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current' : ''}`} />
-                    </Button>
-                    <Button
-                        size="icon"
-                        variant="secondary"
-                        className="w-9 h-9 rounded-full shadow-md bg-white/90 dark:bg-slate-800/90 border-0 text-slate-500 hover:text-primary"
-                    >
-                        <Eye className="w-4 h-4" />
-                    </Button>
-                </div>
+                        <Heart className={clsx('h-[18px] w-[18px]', isFavorite && 'fill-current')} />
+                    </button>
 
-                {/* Product Image */}
-                <div className="absolute inset-0 flex items-center justify-center p-4">
-                    {product.image ? (
-                        <img
-                            src={`${API_URL}${product.image}`}
-                            alt={product.name}
-                            className="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform duration-500"
-                        />
-                    ) : (
-                        <ShoppingCart className="w-16 h-16 text-slate-300 dark:text-slate-700" />
+                    {onCompare && (
+                        <button
+                            type="button"
+                            aria-label="შედარება"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onCompare(product);
+                            }}
+                            className={roundBtn}
+                        >
+                            <ArrowLeftRight className="h-[18px] w-[18px]" />
+                        </button>
                     )}
+
+                    <button
+                        type="button"
+                        aria-label="პროდუქტის ნახვა"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            onClick?.();
+                        }}
+                        className={roundBtn}
+                    >
+                        <Search className="h-[18px] w-[18px]" />
+                    </button>
                 </div>
-
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                {/* Out of Stock Overlay */}
-                {!inStock && (
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-20">
-                        <span className="bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-100 text-sm font-semibold px-5 py-2 rounded-full shadow-lg">
-                            არ არის მარაგში
-                        </span>
-                    </div>
-                )}
             </div>
 
-            <CardContent className="p-4">
-                {/* Category and Brand */}
-                <div className="flex items-center gap-1.5 mb-2.5 flex-wrap">
-                    <Badge
-                        variant="outline"
-                        className="text-xs px-2.5 py-0.5 rounded-full font-normal"
-                    >
-                        {product?.category.name}
-                    </Badge>
-                    {product.brand && (
-                        <Badge
-                            variant="outline"
-                            className="text-xs px-2.5 py-0.5 rounded-full font-normal"
-                        >
-                            {product.brand.name}
-                        </Badge>
-                    )}
-                </div>
-
-                {/* Product Name */}
-                <h3 className={clsx("font-semibold text-base mb-1.5 line-clamp-2 group-hover:text-primary transition-colors leading-snug", isSpecialSale && "group-hover:text-red-500")}>
+            <div className="flex flex-1 flex-col px-2 pb-3 pt-5">
+                <h3 className="line-clamp-2 min-h-[2.6rem] text-center text-[14px] font-semibold uppercase leading-[1.35]">
                     {product.name}
                 </h3>
 
-                {/* Weight */}
-                <p className="text-xs text-muted-foreground mb-3">
-                    {product.weight} {product.unit.name}
-                </p>
+                <div className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-3 pt-5">
+                    <div className="leading-tight">
+                        <p
+                            className={clsx(
+                                'whitespace-nowrap text-lg font-bold tabular-nums',
+                                isSpecialSale && 'text-red-600'
+                            )}
+                        >
+                            {finalPrice.toFixed(2)} ₾
+                        </p>
+                        <p
+                            className={clsx(
+                                'whitespace-nowrap text-base tabular-nums text-foreground/80 line-through',
+                                !discountedPrice && 'invisible'
+                            )}
+                        >
+                            {originalPrice.toFixed(2)} ₾
+                        </p>
+                    </div>
 
-                {/* Price */}
-                <div className="flex items-baseline gap-2 mb-3">
-                    <span className={clsx("text-2xl font-black text-primary", isSpecialSale && "text-red-600")}>
-                        {(discountedPrice || originalPrice).toFixed(2)}₾
-                    </span>
-                    {discountedPrice && (
-                        <span className="text-sm text-muted-foreground line-through">
-                            {originalPrice.toFixed(2)}₾
-                        </span>
-                    )}
-                    
+                    <button
+                        type="button"
+                        disabled={!inStock}
+                        onClick={addToCart}
+                        className={clsx(
+                            'flex h-10 shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-bold transition-colors active:scale-[0.98]',
+                            inStock
+                                ? isSpecialSale
+                                    ? 'bg-red-600 text-white hover:bg-red-700'
+                                    : 'bg-primary text-primary-foreground hover:bg-primary/90'
+                                : 'cursor-not-allowed bg-muted text-muted-foreground'
+                        )}
+                    >
+                        <ShoppingCart className="h-[18px] w-[18px]" />
+                        {inStock ? 'დამატება' : 'ამოიწურა'}
+                    </button>
                 </div>
-
-                {/* Add to Cart */}
-                <Button
-                    className={clsx("w-full h-10 text-sm font-semibold group/btn relative overflow-hidden rounded-xl", isSpecialSale && "bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600" )}
-                    disabled={!inStock}
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        if (inStock) {
-                            dispatch(
-                                addItemToCart({
-                                    product_uid: product.uid,
-                                    product_image: product.image || '',
-                                    has_sale: !!activeSale,
-                                    new_price: discountedPrice || originalPrice,
-                                    old_price: discountedPrice ? originalPrice : null,
-                                    product_name: product.name,
-                                    quantity: 1,
-                                    stock: product.stock,
-                                })
-                            );
-                        }
-                    }}
-                >
-                    <span className="relative z-10 flex items-center justify-center gap-2">
-                        <ShoppingCart className="w-4 h-4" />
-                        {inStock ? <span>კალათაში დამატება</span> : <span>არ არის მარაგში</span>}
-                    </span>
-                    <div className="absolute inset-0 bg-white/15 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300" />
-                </Button>
-
-                {/* Hover Info */}
-                <div
-                    className={`mt-3 pt-3 border-t border-dashed transition-all duration-300 overflow-hidden ${
-                        isHovered ? 'max-h-10 opacity-100' : 'max-h-0 opacity-0'
-                    }`}
-                >
-                    <p className="text-xs text-muted-foreground">
-                        ✓ უფასო მიწოდება &nbsp;•&nbsp; ✓ სწრაფი გაფორმება
-                    </p>
-                </div>
-            </CardContent>
-        </Card>
+            </div>
+        </article>
     );
 };
 
