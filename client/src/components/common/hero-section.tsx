@@ -25,7 +25,7 @@ const HeroSwiper: React.FC = () => {
       title: 'გეიმინგ აქსესუარები',
       description: 'იპოვე საუკეთესო კლავიატურები, მაუსები და ყურსასმენები შენი გამარჯვებისთვის',
       gradient: 'from-blue-600 to-purple-600',
-      image: '/images/hero.jpg',
+      image: '/images/jeshop_hero_1.png',
     },
     {
       badge: 'პრემიუმ ხარისხი',

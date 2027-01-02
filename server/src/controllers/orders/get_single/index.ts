@@ -45,12 +45,16 @@ const getSingleOrder = async(req:Request, res:Response) => {
     ) AS items
 
   FROM orders o
-  WHERE o.uid = :orderUid AND o.customerUid = :customerUid         
+  WHERE o.uid = :orderUid AND o.customerUid = :customerUid
   ORDER BY o.uid DESC
 `,{
     customerUid: user?.uid,
     orderUid: orderUid
 });
-    return helpers.sendSuccess(res, orders.list ?? [])
+if (!orders.list?.length) {
+  return helpers.sendError(res, "ორდერი ვერ მოიძებნა!");
 }
+
+return helpers.sendSuccess(res, orders.list[0]);
+};
 export default getSingleOrder;

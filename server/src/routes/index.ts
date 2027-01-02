@@ -14,6 +14,7 @@ import CheckoutRes from "../controllers/checkout/export";
 import flittResponse from "../controllers/flitt/response";
 import flittCallback from "../controllers/flitt/callback";
 import getOrders from "../controllers/orders/get_";
+import getSingleOrder from "../controllers/orders/get_single";
 const Router = express.Router();
 // Auth & Users
 Router.post("/register", UsersRes.registerUser);
@@ -95,7 +96,7 @@ Router.post("/payments/flitt/response", flittResponse);
 Router.post("/payments/flitt/callback", flittCallback);
 // Orders
 Router.get("/orders/get/:customer_uid", authMiddleware, getOrders);
-Router.get("/orders/get/single/:orderUid", authMiddleware, getOrders);
+Router.get("/orders/get/single/:orderUid", authMiddleware, getSingleOrder);
 
 
 export default Router;

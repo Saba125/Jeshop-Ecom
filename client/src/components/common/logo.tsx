@@ -18,7 +18,7 @@ const Logo = ({ className = '' }: { className?: string }) => {
         >
             <img
                 className={`cursor-pointer ${className}`}
-                src={theme === 'dark' ? '/images/logo-dark-bg.png' : '/images/jeshop.png'}
+                src={theme === 'dark' ? '/images/logo-dark-bg.png' : '/images/new_jeshop_logo.png'}
                 alt="logo"
                 width={150}
                 height={150}

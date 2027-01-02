@@ -129,7 +129,6 @@ export function AppSidebar({ sidebarItems }: AppSidebarProps) {
                 )}
             >
                 {!isCollapsed && <Logo />}
-                <SidebarTrigger className="size-10" />
             </SidebarHeader>
 
             <SidebarContent
